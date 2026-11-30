@@ -355,7 +355,7 @@
     {
       "id": "default-workflow",
       "name": "Software developement",
-      "description": "My default task workflow",
+      "description": "My default task workflow.",
       "userId": 1,
       "statuses": [
         {
@@ -388,7 +388,7 @@
         }
       ],
       "createdAt": "2026-11-15T00:00:00.000Z",
-      "updatedAt": "2026-11-19T06:34:04.220Z"
+      "updatedAt": "2026-11-30T11:51:25.065Z"
     },
     {
       "name": "Frontend developement",

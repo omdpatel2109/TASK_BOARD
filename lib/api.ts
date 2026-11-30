@@ -13,7 +13,7 @@ api.interceptors.response.use(
     (error) => Promise.reject(error)
 );
 
-// Reusable error-message helper
+// error-message 
 export function getApiErrorMessage(error: any): string {
     if(axios.isAxiosError(error)){
         return (

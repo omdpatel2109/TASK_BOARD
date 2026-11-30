@@ -366,7 +366,7 @@ export default function DueDateNotifications() {
                         </h3>
 
                         <button type="button" onClick={() => setIsOpen(false)}
-                            className="rounded-md p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">
+                            className="rounded-md p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
                             <X className="h-4 w-4" />
                         </button>
                     </div>

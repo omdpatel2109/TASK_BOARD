@@ -37,8 +37,7 @@ export function ColumnForm({ onAddColumn }: AddColumnFormProps) {
             <form onSubmit={handleSubmit} className="space-y-3">
                 <div>
                     <label htmlFor="column-title" 
-                        className="block text-sm font-medium text-primary-text dark:text-third-dark-text mb-1"
-                    >
+                        className="block text-sm font-medium text-primary-text dark:text-third-dark-text mb-1">
                         Create New Column
                     </label>
                     <input id="column-title" type="text" value={title}
@@ -56,8 +55,7 @@ export function ColumnForm({ onAddColumn }: AddColumnFormProps) {
 
                 <div className="flex justify-end gap-2">
                     <button type="submit" disabled={isSubmitting}
-                        className="px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-hover-primary rounded-md focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 transition-colors"
-                    >
+                        className="px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-hover-primary rounded-md focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 transition-colors">
                         {isSubmitting ? "Adding..." : "Add Column"}
                     </button>
                 </div>

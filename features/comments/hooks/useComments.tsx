@@ -67,9 +67,7 @@ export function useComments(taskId: string) {
     async function removeComment(id: string) {
         try{
             await deleteComment(id);
-            setComments((current) =>
-                current.filter((comment) => comment.id !== id)
-            );
+            setComments((current) =>current.filter((comment) => comment.id !== id));
             setError(null);
         }catch(error){
             console.error("Failed to delete comment:", error);

@@ -586,8 +586,14 @@ export default function Dashboard({ workflow }: DashboardProps) {
 
             {/* Loading state */}
             {isLoading && (
-                <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-secondary-text dark:border-slate-800 dark:bg-slate-900 dark:text-secondary-dark-text">
-                    {t("loading")}
+                <div className="flex min-h-[60vh] items-center justify-center">
+                    <div className="flex flex-col items-center gap-3">
+                        <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-300 border-t-blue-600 dark:border-slate-700 dark:border-t-blue-400" />
+
+                        <p className="text-sm font-medium text-secondary-text dark:text-secondary-dark-text">
+                            {t("loading")}
+                        </p>
+                    </div>
                 </div>
             )}
 

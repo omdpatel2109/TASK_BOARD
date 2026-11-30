@@ -665,8 +665,13 @@ export default function TaskBoard({workflow, onWorkflowChange}: TaskBoardProps) 
     // Loading state.
     if (isLoading) {
         return (
-            <div className="w-full p-6 text-primary-text">
-                <p>Loading tasks...</p>
+            <div className="flex min-h-full items-center justify-center">
+                <div className="flex flex-col items-center gap-3">
+                    <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-300 border-t-blue-600 dark:border-slate-700 dark:border-t-blue-400" />
+                    <p className="text-sm font-medium text-secondary-text dark:text-secondary-dark-text">
+                        Loading tasks...
+                    </p>
+                </div>
             </div>
         );
     }

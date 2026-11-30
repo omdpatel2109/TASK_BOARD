@@ -315,10 +315,15 @@ export default function WorkflowPage() {
         }
     }
 
-    if(isLoading){
+    if (isLoading) {
         return (
-            <div className="p-4 text-base text-secondary-text">
-                Loading workflows...
+            <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gray-100 dark:bg-slate-950">
+                <div className="flex flex-col items-center gap-3">
+                    <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-300 border-t-blue-600 dark:border-slate-700 dark:border-t-blue-400" />
+                    <p className="text-sm font-medium text-secondary-text dark:text-secondary-dark-text">
+                        Loading workflows...
+                    </p>
+                </div>
             </div>
         );
     }

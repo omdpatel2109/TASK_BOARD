@@ -1,13 +1,15 @@
+
 "use client";
+
 import { useState } from "react";
-import { Plus, Check } from "lucide-react";
+import { Plus, Check, X } from "lucide-react";
 import { STATUS_OPTIONS, createStatus } from "../types/statusOptions";
 import type {Workflow, WorkflowStatus, CreateWorkflow, UpdateWorkflow} from "../types/workflowType";
 import { getCurrentUser } from "@/features/auth/action";
 import { useTranslations } from "next-intl";
 
 interface WorkflowFormProps {
-    editingWorkflow: Workflow | null; //whether the form is being used to create or edit a workflow
+    editingWorkflow: Workflow | null;
     onClose: () => void;
     onCreate: (workflow: CreateWorkflow) => Promise<Workflow>;
     onUpdate: (id: string, data: UpdateWorkflow) => Promise<Workflow>;
@@ -28,20 +30,17 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
     function toggleStatus(title: string) {
         const existing = statuses.find((status) => status.title === title);
 
-        //handles the case where the status is already selected
         if(existing){
-            //keep only statuses whose titles do not match the clicked title, remove the title which are selected and reorder the remaining status
             setStatuses((prev) => prev.filter((status) => status.title !== title)
                 .map((status, index) => ({...status, order: index}))
             );
             return;
         }
 
-        //when status not selected
         const option = STATUS_OPTIONS.find((item) => item.title === title);
         if (!option) return;
-        //add neew status
-        setStatuses((prev) => [...prev, createStatus(option.title, option.isStart, 
+
+        setStatuses((prev) => [...prev, createStatus(option.title, option.isStart,
             option.isCompleted, prev.length)]);
     }
 
@@ -126,127 +125,137 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-slate-900">
+            <div className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-xl dark:bg-slate-900">
 
-                <h2 className="text-2xl font-semibold text-primary-text dark:text-white">
-                    {editingWorkflow ? t("editWorkflow") : t("createWorkflow")}
-                </h2>
+                {/* Fixed Heading */}
+                <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+                    <h2 className="text-2xl font-semibold text-primary-text dark:text-white">
+                        {editingWorkflow ? t("editWorkflow") : t("createWorkflow")}
+                    </h2>
 
-                <div className="mt-6 space-y-5">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        disabled={isSaving}
+                        className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-red-500 dark:hover:bg-slate-800"
+                    >
+                        <X className="h-6 w-6" />
+                    </button>
+                </div>
 
-                    {/* Workflow Name */}
-                    <div>
-                        <label className="mb-2 block text-base font-semibold">
-                            {t("workflowName")}
-                        </label>
+                {/* Scrollable Form Content */}
+                <div className="min-h-0 flex-1 overflow-y-auto p-6">
+                    <div className="space-y-5">
 
-                        <input value={name} onChange={(e) => setName(e.target.value)}
-                            placeholder="e.g. Software Development"
-                            className="w-full rounded-lg border border-slate-300 p-2 text-base dark:border-slate-700 dark:bg-slate-800"/>
-                    </div>
+                        {/* Workflow Name */}
+                        <div>
+                            <label className="mb-2 block text-base font-semibold">
+                                {t("workflowName")}
+                            </label>
 
-                    {/* Description */}
-                    <div>
-                        <label className="mb-2 block text-base font-semibold">
-                            {t("workflowDescription")}
-                        </label>
-
-                        <textarea value={description} onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Describe this workflow" rows={3}
-                            className="w-full rounded-lg border border-slate-300 p-3 text-base dark:border-slate-700 dark:bg-slate-800 resize-none"/>
-                    </div>
-
-                    {/* Predefined Statuses */}
-                    <div>
-                        <h3 className="mb-3 text-lg font-semibold">
-                            {t("workflowStatus")}
-                        </h3>
-
-                        <div className="grid grid-cols-2 gap-2">
-                            {STATUS_OPTIONS.map((option) => {
-                                const selected = statuses.some((item)=>item.title === option.title);
-
-                                return (
-                                    <button key={option.title} type="button"
-                                        onClick={() => toggleStatus(option.title)}
-                                        className={`rounded-lg border p-2 text-left text-base cursor-pointer ${selected ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-950" : "border-slate-200 dark:border-slate-700"}`}>
-                                        <div className="flex items-center gap-2">
-                                            {selected ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                                            {option.title}
-                                        </div>
-                                    </button>
-                                );
-                            })}
+                            <input value={name} onChange={(e) => setName(e.target.value)}
+                                placeholder="e.g. Software Development"
+                                className="w-full rounded-lg border border-slate-300 p-2 text-base dark:border-slate-700 dark:bg-slate-800"/>
                         </div>
-                    </div>
 
-                    {/* Custom Status */}
-                    <div>
-                        <label className="mb-2 block text-base font-semibold">
-                            {t("addStatus")}
-                        </label>
+                        {/* Description */}
+                        <div>
+                            <label className="mb-2 block text-base font-semibold">
+                                {t("workflowDescription")}
+                            </label>
 
-                        <div className="flex gap-2">
-                            <input value={customStatus}
-                                onChange={(e) => setCustomStatus(e.target.value)}
-                                onKeyDown={(e) => { if (e.key === "Enter") {
-                                    e.preventDefault();
-                                    addCustomStatus();
-                                }}}
-                                placeholder="e.g. In Review"
-                                className="min-w-0 flex-1 rounded-lg border border-slate-300 p-2 text-base dark:border-slate-700 dark:bg-slate-800"/>
-
-                            <button type="button" onClick={addCustomStatus}
-                                className="flex items-center gap-1 rounded-lg bg-slate-800 px-4 text-base font-medium text-white cursor-pointer hover:bg-slate-700 dark:bg-blue-600 dark:hover:bg-blue-500">
-                                <Plus className="h-4 w-4" />
-                                {t("add")}
-                            </button>
+                            <textarea value={description} onChange={(e) => setDescription(e.target.value)}
+                                placeholder="Describe this workflow" rows={3}
+                                className="w-full rounded-lg border border-slate-300 p-3 text-base dark:border-slate-700 dark:bg-slate-800 resize-none"/>
                         </div>
-                    </div>
 
-                    {/* Selected Statuses */}
-                    {statuses.length > 0 && (
+                        {/* Predefined Statuses */}
                         <div>
                             <h3 className="mb-3 text-lg font-semibold">
-                                {t("selectedStatuses")}
+                                {t("workflowStatus")}
                             </h3>
 
-                            <div className="space-y-2">
-                                {[...statuses].sort((a, b) => a.order - b.order)
-                                    .map((status) => (
-                                        <div key={status.id}
-                                            className="flex items-center justify-between rounded-lg bg-slate-100 p-3 text-base dark:bg-slate-800">
-                                            <span>{status.title}</span>
+                            <div className="grid grid-cols-2 gap-2">
+                                {STATUS_OPTIONS.map((option) => {
+                                    const selected = statuses.some((item)=>item.title === option.title);
 
-                                            <button type="button"
-                                                onClick={() => removeStatus(status.id)}
-                                                className="text-sm font-medium text-red-500 cursor-pointer hover:underline">
-                                                {t("remove")}
-                                            </button>
-                                        </div>
-                                    ))}
+                                    return (
+                                        <button key={option.title} type="button"
+                                            onClick={() => toggleStatus(option.title)}
+                                            className={`rounded-lg border p-2 text-left text-base cursor-pointer ${selected ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-950" : "border-slate-200 dark:border-slate-700"}`}>
+                                            <div className="flex items-center gap-2">
+                                                {selected ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                                                {option.title}
+                                            </div>
+                                        </button>
+                                    );
+                                })}
                             </div>
                         </div>
-                    )}
 
-                    {/* Form Error */}
-                    {formError && (
-                        <p className="text-base text-red-500">
-                            {formError}
-                        </p>
-                    )}
+                        {/* Custom Status */}
+                        <div>
+                            <label className="mb-2 block text-base font-semibold">
+                                {t("addStatus")}
+                            </label>
 
-                    {/* Actions */}
-                    <div className="flex justify-end gap-3 pt-3">
-                        <button type="button" onClick={onClose} disabled={isSaving}
-                            className="rounded-lg border px-5 py-2.5 text-base disabled:opacity-50 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-600">
-                            {t("cancel")}
-                        </button>
+                            <div className="flex gap-2">
+                                <input value={customStatus}
+                                    onChange={(e) => setCustomStatus(e.target.value)}
+                                    onKeyDown={(e) => { if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        addCustomStatus();
+                                    }}}
+                                    placeholder="e.g. In Review"
+                                    className="min-w-0 flex-1 rounded-lg border border-slate-300 p-2 text-base dark:border-slate-700 dark:bg-slate-800"/>
 
-                        <button type="button" onClick={handleSubmit} disabled={isSaving}
-                            className="rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
-                            {isSaving ? "Saving..." : t("saveworkflow")}
-                        </button>
+                                <button type="button" onClick={addCustomStatus}
+                                    className="flex items-center gap-1 rounded-lg bg-slate-800 px-4 text-base font-medium text-white cursor-pointer hover:bg-slate-700 dark:bg-blue-600 dark:hover:bg-blue-500">
+                                    <Plus className="h-4 w-4" />
+                                    {t("add")}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Selected Statuses */}
+                        {statuses.length > 0 && (
+                            <div>
+                                <h3 className="mb-3 text-lg font-semibold">
+                                    {t("selectedStatuses")}
+                                </h3>
+
+                                <div className="space-y-2">
+                                    {[...statuses].sort((a, b) => a.order - b.order)
+                                        .map((status) => (
+                                            <div key={status.id}
+                                                className="flex items-center justify-between rounded-lg bg-slate-100 p-3 text-base dark:bg-slate-800">
+                                                <span>{status.title}</span>
+
+                                                <button type="button"
+                                                    onClick={() => removeStatus(status.id)}
+                                                    className="text-sm font-medium text-red-500 cursor-pointer hover:underline">
+                                                    {t("remove")}
+                                                </button>
+                                            </div>
+                                        ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Form Error */}
+                        {formError && (
+                            <p className="text-base text-red-500">
+                                {formError}
+                            </p>
+                        )}
+
+                        {/* Actions */}
+                        <div className="flex justify-end pt-3">
+                            <button type="button" onClick={handleSubmit} disabled={isSaving}
+                                className="rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
+                                {isSaving ? "Saving..." : t("saveworkflow")}
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

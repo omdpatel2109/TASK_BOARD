@@ -1,6 +1,4 @@
-
 "use client";
-
 import { useState } from "react";
 import { Plus, Check, X } from "lucide-react";
 import { STATUS_OPTIONS, createStatus } from "../types/statusOptions";
@@ -29,7 +27,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
     // Select or deselect predefined status
     function toggleStatus(title: string) {
         const existing = statuses.find((status) => status.title === title);
-
         if(existing){
             setStatuses((prev) => prev.filter((status) => status.title !== title)
                 .map((status, index) => ({...status, order: index}))
@@ -52,7 +49,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
             setFormError("This status already exists.");
             return;
         }
-
         setStatuses((prev) => [...prev, createStatus(value, false, false, prev.length)]);
         setCustomStatus("");
         setFormError("");
@@ -61,10 +57,7 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
     // Remove status
     function removeStatus(id: string) {
         setStatuses((prev) => prev.filter((status) => status.id !== id)
-            .map((status, index) => ({
-                ...status,
-                order: index,
-            }))
+            .map((status, index) => ({...status,order: index}))
         );
     }
 
@@ -75,17 +68,14 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
             setFormError("Workflow name is required.");
             return;
         }
-
         if(statuses.length === 0){
             setFormError("Select at least one status.");
             return;
         }
-
         if(statuses.filter((item) => item.isStart).length !== 1){
             setFormError("Select exactly one starting status.");
             return;
         }
-
         if(statuses.filter((item) => item.isCompleted).length !== 1){
             setFormError("Select exactly one completed status.");
             return;
@@ -106,7 +96,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                     setFormError("Please log in again.");
                     return;
                 }
-
                 await onCreate({
                     name: name.trim(),
                     description: description.trim(),
@@ -128,17 +117,13 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
             <div className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-xl dark:bg-slate-900">
 
                 {/* Fixed Heading */}
-                <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+                <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
                     <h2 className="text-2xl font-semibold text-primary-text dark:text-white">
                         {editingWorkflow ? t("editWorkflow") : t("createWorkflow")}
                     </h2>
 
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        disabled={isSaving}
-                        className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-red-500 dark:hover:bg-slate-800"
-                    >
+                    <button type="button" onClick={onClose} disabled={isSaving}
+                        className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-red-500 dark:hover:bg-slate-800">
                         <X className="h-6 w-6" />
                     </button>
                 </div>
@@ -146,13 +131,11 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                 {/* Scrollable Form Content */}
                 <div className="min-h-0 flex-1 overflow-y-auto p-6">
                     <div className="space-y-5">
-
                         {/* Workflow Name */}
                         <div>
                             <label className="mb-2 block text-base font-semibold">
                                 {t("workflowName")}
                             </label>
-
                             <input value={name} onChange={(e) => setName(e.target.value)}
                                 placeholder="e.g. Software Development"
                                 className="w-full rounded-lg border border-slate-300 p-2 text-base dark:border-slate-700 dark:bg-slate-800"/>
@@ -163,7 +146,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                             <label className="mb-2 block text-base font-semibold">
                                 {t("workflowDescription")}
                             </label>
-
                             <textarea value={description} onChange={(e) => setDescription(e.target.value)}
                                 placeholder="Describe this workflow" rows={3}
                                 className="w-full rounded-lg border border-slate-300 p-3 text-base dark:border-slate-700 dark:bg-slate-800 resize-none"/>
@@ -174,7 +156,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                             <h3 className="mb-3 text-lg font-semibold">
                                 {t("workflowStatus")}
                             </h3>
-
                             <div className="grid grid-cols-2 gap-2">
                                 {STATUS_OPTIONS.map((option) => {
                                     const selected = statuses.some((item)=>item.title === option.title);
@@ -198,7 +179,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                             <label className="mb-2 block text-base font-semibold">
                                 {t("addStatus")}
                             </label>
-
                             <div className="flex gap-2">
                                 <input value={customStatus}
                                     onChange={(e) => setCustomStatus(e.target.value)}
@@ -223,7 +203,6 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                                 <h3 className="mb-3 text-lg font-semibold">
                                     {t("selectedStatuses")}
                                 </h3>
-
                                 <div className="space-y-2">
                                     {[...statuses].sort((a, b) => a.order - b.order)
                                         .map((status) => (
@@ -241,22 +220,24 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                                 </div>
                             </div>
                         )}
-
-                        {/* Form Error */}
+                    </div>
+                </div>
+                {/* Fixed footer */}
+                <div className="flex shrink-0 items-center justify-end border-t border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                    {/* Form Error */}
+                    <div className={`flex w-full items-center ${formError ? "justify-between" : "justify-end"}`}>
                         {formError && (
-                            <p className="text-base text-red-500">
+                            <p className="text-base text-red-500 py-2">
                                 {formError}
                             </p>
                         )}
-
-                        {/* Actions */}
-                        <div className="flex justify-end pt-3">
+                        <div className="flex justify-end">
                             <button type="button" onClick={handleSubmit} disabled={isSaving}
-                                className="rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
-                                {isSaving ? "Saving..." : t("saveworkflow")}
+                                className="rounded-lg bg-primary px-5 py-2 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
+                                    {isSaving ? "Saving..." : t("saveworkflow")}
                             </button>
                         </div>
-                    </div>
+                    </div>  
                 </div>
             </div>
         </div>

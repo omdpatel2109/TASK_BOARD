@@ -127,11 +127,11 @@
     {
       "title": "design ",
       "description": "start designing",
-      "status": "in_progress",
+      "status": "done",
       "priority": "medium",
       "dueDate": "2026-12-03",
       "workflowId": "default-workflow",
-      "order": 0,
+      "order": 1,
       "id": "LBefz_ZeHNQ"
     },
     {
@@ -141,7 +141,7 @@
       "priority": "high",
       "dueDate": "2026-12-06",
       "workflowId": "default-workflow",
-      "order": 2,
+      "order": 1,
       "id": "F65hTIB3r_M"
     },
     {
@@ -181,7 +181,7 @@
       "priority": "medium",
       "dueDate": "2026-12-01",
       "workflowId": "default-workflow",
-      "order": 1,
+      "order": 0,
       "id": "hUx-wIp4q24"
     },
     {

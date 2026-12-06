@@ -29,7 +29,7 @@ export function useWorkflows() {
             setWorkflows(data);
 
             //when user close the browser & then reopen then it open the last selected workflow
-            const savedId = localStorage.getItem(getStorageKey(user.id));
+            const savedId = localStorage.getItem(getStorageKey(user.id));// previously stored id
             const selected = data.find((item) => item.id === savedId) ?? data[0] ?? null;
             setActiveWorkflow(selected);
             if(selected){
@@ -69,7 +69,6 @@ export function useWorkflows() {
 
     const removeWorkflow = async (id: string) => {
         await deleteWorkflow(id);
-
         setWorkflows((prev) => prev.filter((item) => item.id !== id));
         setActiveWorkflow((prev) => prev?.id === id ? null : prev);
     };

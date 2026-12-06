@@ -83,7 +83,7 @@ export default function WorkflowPage() {
         }
     }
 
-    if (isLoading) {
+    if(isLoading){
         return (
             <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gray-100 dark:bg-slate-950">
                 <div className="flex flex-col items-center gap-3">
@@ -248,7 +248,6 @@ export default function WorkflowPage() {
                     </p>
 
                     <div className="flex items-center gap-2">
-
                         {/* Previous */}
                         <button type="button" disabled={currentPage === 1}
                             onClick={() => goToPage(currentPage - 1)}

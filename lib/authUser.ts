@@ -13,7 +13,8 @@ export const authApi = axios.create({
 
 // Request interceptor
 authApi.interceptors.request.use(
-  async (config) => {
+  //request configuration (URL, method, headers, request data)
+  async (config) => { 
     if(config.url === "/auth/login"){
       return config;
     }

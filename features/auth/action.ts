@@ -31,6 +31,7 @@ export async function loginAction(username: string,password: string) {
   }
 }
 
+//manage who is logged in
 export async function getCurrentUser(): Promise<SafeUser | null> {
   try{
     const cookieStore = await cookies();

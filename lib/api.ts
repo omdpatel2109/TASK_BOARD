@@ -22,9 +22,5 @@ export function getApiErrorMessage(error: any): string {
             "Something went wrong. Please try again."
         );
     }
-
-    if(error instanceof Error){
-        return error.message;
-    }
     return "Something went wrong. Please try again.";
 }

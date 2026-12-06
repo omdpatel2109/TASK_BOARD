@@ -24,7 +24,7 @@ export default function TranslatedText({ text, entityType, entityId, field }: Tr
         void translateDynamicText({text, entityType, entityId, field, locale: locale as DynamicLocale}).then((translated) => {
             if (active) setDisplayText(translated);
         }).catch((error: unknown) => {
-            // Keep the original English text visible if translation is unavailable.
+            // Keep the original English text visible if translation is unavailable
             console.error("Dynamic translation failed:", error);
             if (active) setDisplayText(text);
         });

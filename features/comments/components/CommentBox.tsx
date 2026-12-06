@@ -18,6 +18,7 @@ export default function CommentBox({taskId, currentUser, addComment, error}: Com
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [successMessage, setSuccessMessage] = useState("");
     const t = useTranslations("tasks");
+
     async function handleAddComment(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const trimmedText = text.trim();
@@ -53,13 +54,11 @@ export default function CommentBox({taskId, currentUser, addComment, error}: Com
                 <form onSubmit={handleAddComment} className="relative flex w-full items-center">
                     <input type="text" value={text} onChange={(event) => setText(event.target.value)}
                         placeholder="Add comments here..."
-                        className="w-full border-b border-slate-200 py-3 pr-16 text-primary-text placeholder-slate-400 focus:border-primary-text focus:outline-none dark:border-slate-700 dark:text-secondary-dark-text"
-                    />
+                        className="w-full border-b border-slate-200 py-3 pr-16 text-primary-text placeholder-slate-400 focus:border-primary-text focus:outline-none dark:border-slate-700 dark:text-secondary-dark-text"/>
 
                     {text.trim().length > 0 && (
                         <button type="submit" disabled={isSubmitting}
-                            className="absolute right-0 rounded bg-primary px-3 py-1 text-sm font-medium text-white hover:bg-hover-primary disabled:opacity-50 dark:bg-slate-500 cursor-pointer"
-                        >
+                            className="absolute right-0 rounded bg-primary px-3 py-1 text-sm font-medium text-white hover:bg-hover-primary disabled:opacity-50 dark:bg-slate-500 cursor-pointer">
                             {isSubmitting ? "Adding..." : t("add")}
                         </button>
                     )}

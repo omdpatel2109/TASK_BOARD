@@ -1,9 +1,9 @@
-export interface WorkflowStatus {
+export interface WorkflowStatus{
     id: string;
     title: string;
     order: number;
-    isStart: boolean;
-    isCompleted: boolean;
+    isStart: boolean; //one of is the starting status
+    isCompleted: boolean; //one of is the ending status
 }
 
 export interface Workflow {

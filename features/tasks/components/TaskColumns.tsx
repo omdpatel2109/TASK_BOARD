@@ -18,7 +18,7 @@ interface TaskColumnsProps {
 
 const getColumnDragId = (id: string | number) => `column-${id}`; // If a task and column have the same ID, this prefix keeps their IDs unique.
 
-// Drag and drop of cards and columns.
+// Drag and drop of cards and columns
 export default function TaskColumns({ tasks, columns, onDragEnd, onColumnDragEnd, onEdit, onDelete, isFilterApplied}: TaskColumnsProps) {
     const [activeTask, setActiveTask] = useState<Task | null>(null);
     const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
@@ -27,17 +27,17 @@ export default function TaskColumns({ tasks, columns, onDragEnd, onColumnDragEnd
 
     function toggleColumnVisibility(columnId: string) {
         setHiddenColumns((current) =>
-            current.includes(columnId) // If the column is already hidden.
-                ? current.filter((id) => id !== columnId) // Remove it from the hidden list.
+            current.includes(columnId) // If the column is already hidden
+                ? current.filter((id) => id !== columnId) // Remove it from the hidden list
                 : [...current, columnId] // Add it to the hidden list.
         );
     }
 
     const visibleColumns = sortedColumns.filter((column) => !hiddenColumns.includes(String(column.id)));
     function handleDragStart(event: DragStartEvent) {
-        // Only task cards should appear in the drag overlay.
-        if (event.active.data.current?.type === "column") {
-            // This metadata identifies a dragged column.
+        // Only task cards should appear in the drag overlay
+        if(event.active.data.current?.type === "column"){
+            // This metadata identifies a dragged column
             setActiveTask(null);
             return;
         }
@@ -51,7 +51,7 @@ export default function TaskColumns({ tasks, columns, onDragEnd, onColumnDragEnd
         const { active, over } = event;
         if (!over) return;
 
-        // Handle column reordering.
+        // Handle column reordering
         if(active.data.current?.type === "column"){
             const activeColumnId = String(active.data.current.columnId);
             const overColumnId = over.data.current?.columnId;
@@ -61,12 +61,12 @@ export default function TaskColumns({ tasks, columns, onDragEnd, onColumnDragEnd
             return;
         }
 
-        // Handle a task dropped on a column.
+        // Handle a task dropped on a column
         const overColumnId = over.data.current?.columnId;
         if(overColumnId !== undefined && over.data.current?.type !== "priority-group"){
             onDragEnd({ ...event, over: {
                 ...over,
-                id: String(overColumnId), // Change over.id from column-in_progress to in_progress.
+                id: String(overColumnId), // Change over.id from column-in_progress to in_progress
             }});
             return;
         }
@@ -83,8 +83,7 @@ export default function TaskColumns({ tasks, columns, onDragEnd, onColumnDragEnd
             {hiddenColumns.length > 0 && (
                 <div className="relative mb-3 inline-block text-left">
                     <button type="button" onClick={() => setIsDropdownOpen((current) => !current)}
-                        className="flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-900 dark:text-third-dark-text dark:hover:bg-slate-800"
-                    >
+                        className="flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-900 dark:text-third-dark-text dark:hover:bg-slate-800">
                         <Eye className="h-4 w-4" />
                         <span>Hidden Columns</span>
                         <span className="ml-1 flex h-5 w-5 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-600 dark:bg-slate-800 dark:text-secondary-dark-text">
@@ -125,8 +124,7 @@ export default function TaskColumns({ tasks, columns, onDragEnd, onColumnDragEnd
 
             {/* Sortable Columns */}
             <SortableContext items={sortedColumns.map((column) => getColumnDragId(column.id))}
-                strategy={horizontalListSortingStrategy}
-            >
+                strategy={horizontalListSortingStrategy}>
                 <div className="flex items-start gap-3 overflow-x-auto pb-4">
                     {visibleColumns.map((column) => (
                         <SortableTaskColumn key={column.id} column={column}

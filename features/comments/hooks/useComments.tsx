@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import {getCommentsByTask, createComment, updateComment, deleteComment} from "@/api/comments";
-import type { Comment, CreateComment,} from "@/features/comments/type/commentType";
+import type { Comment, CreateComment } from "@/features/comments/type/commentType";
 import { getApiErrorMessage } from "@/lib/api";
 
 export function useComments(taskId: string) {
@@ -67,7 +67,7 @@ export function useComments(taskId: string) {
     async function removeComment(id: string) {
         try{
             await deleteComment(id);
-            setComments((current) =>current.filter((comment) => comment.id !== id));
+            setComments((current) => current.filter((comment) => comment.id !== id));
             setError(null);
         }catch(error){
             console.error("Failed to delete comment:", error);
@@ -76,7 +76,7 @@ export function useComments(taskId: string) {
     }
 
     return{
-        comments, isLoading, error, addComment,
-        editComment, removeComment, loadComments, setLoadError, loadError
+        comments, isLoading, error, addComment, editComment,
+        removeComment, loadComments, setLoadError, loadError
     };
 }

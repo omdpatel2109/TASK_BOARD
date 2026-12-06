@@ -1,3 +1,4 @@
+//Can read the access_token cookie and send requests to local backend
 import "server-only";
 import axios from "axios";
 import { cookies } from "next/headers";

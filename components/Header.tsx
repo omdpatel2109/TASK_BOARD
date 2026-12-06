@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import {LogOut, Sun, Moon, SlidersHorizontal, X, Check, SunMoon} from "lucide-react";
+import {LogOut, Sun, Moon, SlidersHorizontal, X, SunMoon} from "lucide-react";
 import { getCurrentUser } from "@/features/auth/action";
 import type { SafeUser } from "@/features/auth/type/userType";
 import useAuth from "@/features/auth/hooks/useAuth";
@@ -22,7 +22,7 @@ export default function Header() {
 
     // Load current user
     useEffect(() => {
-        async function loadUser() {
+        async function loadUser(){
             try{
                 const user = await getCurrentUser();
                 setCurrentUser(user);
@@ -95,8 +95,7 @@ export default function Header() {
             {isPreferencesOpen && (
                 <div className="fixed inset-0 z-[100]">
                     {/* Background Overlay */}
-                    <button type="button"
-                        onClick={() => setIsPreferencesOpen(false)}
+                    <button type="button" onClick={() => setIsPreferencesOpen(false)}
                         className="absolute inset-0 h-full w-full cursor-default bg-black/40 backdrop-blur-[1px]"/>
 
                     {/* Right Side bar for preference */}
@@ -120,7 +119,7 @@ export default function Header() {
                             </button>
                         </div>
 
-                        {/* Drawer Content */}
+                        {/* Content */}
                         <div className="flex-1 space-y-7 p-5">
 
                             {/* Language Section */}
@@ -158,15 +157,11 @@ export default function Header() {
                                             <p className="text-sm font-medium text-primary-text dark:text-primary-dark-text">
                                                 {isDark ? t("dark") : t("light")}
                                             </p>
-
-                                            <p className="text-xs text-secondary-text dark:text-secondary-dark-text">
-                                                {t("themeDescription")}
-                                            </p>
                                         </div>
                                     </div>
 
                                     {/* Light / Dark Toggle */}
-                                    <button type="button" aria-checked={isDark}
+                                    <button type="button"
                                         onClick={() => setTheme(isDark ? "light" : "dark")}
                                         className={`relative h-6 w-11 cursor-pointer rounded-full duration-200 ${
                                             isDark ? "bg-blue-600" : "bg-slate-300"

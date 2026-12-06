@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-// import { getTaskById } from "@/api/task";
 import { serverApi } from "@/lib/serverApi";
 import type { Task } from "@/features/tasks/type/taskType";
 import { getCurrentUser } from "@/features/auth/action";
@@ -18,12 +17,12 @@ export default async function TaskDetailsPage({ params }: PageProps) {
     if(!currentUser){
         redirect("/login");
     }
-    // Fetch the initial task on the server.
+    // Fetch the initial task on the server
     let task: Task;
-    try {
+    try{
         const response = await serverApi.get<Task>(`/tasks/${id}`);
         task = response.data;
-    } catch (error) {
+    }catch(error){
         console.error("Failed to load task:", error);
 
         return (

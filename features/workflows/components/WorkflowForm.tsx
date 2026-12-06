@@ -18,7 +18,7 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
     const [name, setName] = useState(editingWorkflow?.name ?? "");
     const [description, setDescription] = useState(editingWorkflow?.description ?? "");
     const [statuses, setStatuses] = useState<WorkflowStatus[]>(editingWorkflow
-        ? [...editingWorkflow.statuses].sort((a, b) => a.order - b.order): []);
+        ? [...editingWorkflow.statuses].sort((a, b) => a.order - b.order) : []); //selected status
     const [customStatus, setCustomStatus] = useState("");
     const [formError, setFormError] = useState("");
     const [isSaving, setIsSaving] = useState(false);
@@ -26,6 +26,7 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
 
     // Select or deselect predefined status
     function toggleStatus(title: string) {
+        // Check that the status already selected
         const existing = statuses.find((status) => status.title === title);
         if(existing){
             setStatuses((prev) => prev.filter((status) => status.title !== title)
@@ -33,7 +34,7 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
             );
             return;
         }
-
+        //status not selected
         const option = STATUS_OPTIONS.find((item) => item.title === title);
         if (!option) return;
 
@@ -57,7 +58,7 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
     // Remove status
     function removeStatus(id: string) {
         setStatuses((prev) => prev.filter((status) => status.id !== id)
-            .map((status, index) => ({...status,order: index}))
+            .map((status, index) => ({...status, order: index}))
         );
     }
 
@@ -222,6 +223,7 @@ export default function WorkflowForm({editingWorkflow, onClose, onCreate, onUpda
                         )}
                     </div>
                 </div>
+
                 {/* Fixed footer */}
                 <div className="flex shrink-0 items-center justify-end border-t border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
                     {/* Form Error */}

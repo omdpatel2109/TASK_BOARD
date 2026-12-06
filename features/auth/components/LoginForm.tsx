@@ -37,8 +37,7 @@ export default function LoginForm() {
             <AlertBox message={alertText} onClose={() => {
                     setAlertText("");
                     formik.resetForm();
-                }}
-            />
+                }}/>
 
             <div className="mb-7 flex flex-col items-center text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20">

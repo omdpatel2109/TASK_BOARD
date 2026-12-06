@@ -10,6 +10,7 @@ export async function loginUser(credentials: LoginCredentials): Promise<LoginRes
   return response.data;
 }
 
+//pass the authenticated user details
 export async function getAuthenticatedUser(accessToken: string): Promise<SafeUser> {
   const response = await authApi.get<UserType>("/auth/me");
   const user = response.data;

@@ -35,8 +35,7 @@ export default function AlertBox({ message, onClose }: AlertProps) {
                     </p>
 
                     <button type="button" onClick={onClose}
-                        className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-hover-primary"
-                    >
+                        className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-hover-primary">
                         {t("tryAgain")}
                     </button>
                 </div>

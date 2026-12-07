@@ -70,6 +70,7 @@ export default function TaskCard({task, isCompleted = false, onEdit, onDelete}: 
 
 
     const style = {
+        // controls the position of the task while dragging (horizontal/verticle movement)
         transform: CSS.Transform.toString(transform),
         transition,
     };

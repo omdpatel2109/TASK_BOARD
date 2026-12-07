@@ -23,6 +23,7 @@ function makeTranslationId(entityType: TranslationEntity, entityId: string, fiel
 
 //This function communicates with the external MyMemory API and returns the translated text
 async function translateWithMyMemory(text: string, locale: DynamicLocale): Promise<string> {
+    //convert text into byte and check the length
     if(new TextEncoder().encode(text).length > 500){
         throw new Error("Text exceeds the 500-byte translation limit.");
     }

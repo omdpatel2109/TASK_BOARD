@@ -49,7 +49,7 @@
       "description": "complete this with complete flow",
       "status": "in_review",
       "priority": "medium",
-      "dueDate": "2026-12-02",
+      "dueDate": "2026-12-09",
       "workflowId": "default-workflow",
       "order": 1,
       "id": "S4gMqWF3DTw"
@@ -59,7 +59,7 @@
       "description": "design must be look professional",
       "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "medium",
-      "dueDate": "2026-12-03",
+      "dueDate": "2026-12-08",
       "workflowId": "3MPaAe0uRkA",
       "order": 0,
       "id": "EDcSkce_9_8"
@@ -69,7 +69,7 @@
       "description": "login page with credentials",
       "status": "83066a9a-396a-4d12-854d-b7dfce667b8c",
       "priority": "high",
-      "dueDate": "2026-12-02",
+      "dueDate": "2026-12-07",
       "workflowId": "3MPaAe0uRkA",
       "order": 1,
       "id": "zVHrdr2FHVU"
@@ -79,7 +79,7 @@
       "description": "understand the concept and then implement",
       "status": "83066a9a-396a-4d12-854d-b7dfce667b8c",
       "priority": "medium",
-      "dueDate": "2026-12-05",
+      "dueDate": "2026-12-10",
       "workflowId": "3MPaAe0uRkA",
       "order": 0,
       "id": "qIy7ij0zQ4k"
@@ -89,7 +89,7 @@
       "description": "crud operation for comments",
       "status": "5430e466-7596-4552-be15-549ed8f60da2",
       "priority": "low",
-      "dueDate": "2026-12-05",
+      "dueDate": "2026-12-08",
       "workflowId": "3MPaAe0uRkA",
       "order": 0,
       "id": "m0m9se5YRko"
@@ -107,11 +107,11 @@
     {
       "title": "complete the tasks",
       "description": "before deadline",
-      "status": "5430e466-7596-4552-be15-549ed8f60da2",
+      "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "high",
       "dueDate": "2026-12-08",
       "workflowId": "3MPaAe0uRkA",
-      "order": 1,
+      "order": 2,
       "id": "8AKlIetuLNY"
     },
     {
@@ -119,7 +119,7 @@
       "description": "add and edit form",
       "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "medium",
-      "dueDate": "2026-12-01",
+      "dueDate": "2026-12-18",
       "workflowId": "3MPaAe0uRkA",
       "order": 1,
       "id": "LNb1Wo7HQ14"
@@ -139,7 +139,7 @@
       "description": "all the main details of the task",
       "status": "in_progress",
       "priority": "high",
-      "dueDate": "2026-12-06",
+      "dueDate": "2026-12-11",
       "workflowId": "default-workflow",
       "order": 1,
       "id": "F65hTIB3r_M"
@@ -149,7 +149,7 @@
       "description": "all the details",
       "status": "in_review",
       "priority": "medium",
-      "dueDate": "2026-12-01",
+      "dueDate": "2026-12-07",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "awXE9h7kbaI"
@@ -169,7 +169,7 @@
       "description": "manage the workflow.\n",
       "status": "92050da5-b91e-4f87-a4fa-f110355edf9f",
       "priority": "medium",
-      "dueDate": "2026-12-04",
+      "dueDate": "2026-12-10",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "-5stf73oQWA"
@@ -179,7 +179,7 @@
       "description": "first make a draft then implement",
       "status": "in_progress",
       "priority": "medium",
-      "dueDate": "2026-12-01",
+      "dueDate": "2026-12-07",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "hUx-wIp4q24"
@@ -189,7 +189,7 @@
       "description": "Make a documentation",
       "status": "92050da5-b91e-4f87-a4fa-f110355edf9f",
       "priority": "low",
-      "dueDate": "2026-12-02",
+      "dueDate": "2026-12-12",
       "workflowId": "default-workflow",
       "order": 1,
       "id": "OUOOqlr4Ff4"
@@ -199,7 +199,7 @@
       "description": "test the functions",
       "status": "92050da5-b91e-4f87-a4fa-f110355edf9f",
       "priority": "low",
-      "dueDate": "2026-12-03",
+      "dueDate": "2026-12-08",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "gpjnhDfRksc"
@@ -388,7 +388,7 @@
         }
       ],
       "createdAt": "2026-11-15T00:00:00.000Z",
-      "updatedAt": "2026-11-30T11:51:25.065Z"
+      "updatedAt": "2026-12-07T07:29:18.646Z"
     },
     {
       "name": "Frontend developement",

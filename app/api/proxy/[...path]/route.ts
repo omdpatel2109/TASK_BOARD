@@ -14,7 +14,7 @@ async function handleRequest(request: NextRequest, context: RouteContext){
     try{
         const { path } = await context.params;
 
-        // Allow only the resources used by this application.
+        // Allow only the resources used by this application
         const allowedResources = ["tasks", "columns", "comments", "workflows", "translations"];
 
         if(!allowedResources.includes(path[0])){
@@ -25,7 +25,6 @@ async function handleRequest(request: NextRequest, context: RouteContext){
         }
         //It creates the actual URL path that will be sent to backend
         const endpoint = `/${path.join("/")}${request.nextUrl.search}`;
-
         const body = request.method === "GET" ? undefined : await request.text();
 
         const response = await serverApi.request({

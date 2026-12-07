@@ -28,7 +28,7 @@ export async function createTranslation(translation: CreateTranslation): Promise
 
 //this use when existing title updated then need to translate that title 
 export async function updateTranslation(id: string, translatedText: string, sourceText: string): Promise<Translation> {
-    const response = await api.patch<Translation>(`/translations/${encodeURIComponent(id)}`,
+    const response = await api.patch<Translation>(`/translations/${encodeURIComponent(id)}`, //converts special characters into a URL-safe format (%20)
         { translatedText, sourceText, updatedAt: new Date().toISOString() }
     );
     return response.data;

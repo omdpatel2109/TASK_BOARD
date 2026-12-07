@@ -618,9 +618,9 @@
       "entityId": "9EJ-PLy4_is",
       "field": "name",
       "locale": "hi",
-      "sourceText": "scd",
-      "translatedText": "एससीडी",
-      "updatedAt": "2026-11-17T05:54:56.238Z"
+      "sourceText": "Backend Developement",
+      "translatedText": "बैकएंड डेवलपमेंट",
+      "updatedAt": "2026-12-07T03:39:59.855Z"
     },
     {
       "id": "sC3qVU9eNpA",
@@ -628,9 +628,9 @@
       "entityId": "UGb4hfYLzH4",
       "field": "name",
       "locale": "hi",
-      "sourceText": "d",
-      "translatedText": "d",
-      "updatedAt": "2026-11-17T05:54:56.237Z"
+      "sourceText": "Product Management",
+      "translatedText": "प्रोडक्ट मैनेजमेंट",
+      "updatedAt": "2026-12-07T03:39:59.522Z"
     },
     {
       "id": "i66xnx7T3B8",
@@ -638,9 +638,9 @@
       "entityId": "ayHuS8aMj6k",
       "field": "name",
       "locale": "hi",
-      "sourceText": "cd",
-      "translatedText": "CD",
-      "updatedAt": "2026-11-17T05:54:56.238Z"
+      "sourceText": "Software Testing",
+      "translatedText": "सॉफ्टवेयर परीक्षण",
+      "updatedAt": "2026-12-07T03:39:59.747Z"
     },
     {
       "id": "RFvrcolLXU8",
@@ -668,9 +668,9 @@
       "entityId": "default-workflow",
       "field": "name",
       "locale": "hi",
-      "sourceText": "My Workflow",
-      "translatedText": "मेरा वर्कफ़्लो",
-      "updatedAt": "2026-11-17T05:54:56.239Z"
+      "sourceText": "Software developement",
+      "translatedText": "सॉफ़्टवेयर डेवलपमेंट",
+      "updatedAt": "2026-12-07T03:39:59.524Z"
     },
     {
       "id": "3qZ9cb3jdrI",
@@ -678,9 +678,9 @@
       "entityId": "default-workflow",
       "field": "description",
       "locale": "hi",
-      "sourceText": "My default task workflow",
-      "translatedText": "मेरा डिफ़ॉल्ट टास्क वर्कफ़्लो",
-      "updatedAt": "2026-11-17T05:54:56.248Z"
+      "sourceText": "My default task workflow.",
+      "translatedText": "मेरा डिफ़ॉल्ट टास्क वर्कफ़्लो।",
+      "updatedAt": "2026-12-07T03:39:59.518Z"
     },
     {
       "id": "HzKWht815ow",
@@ -758,9 +758,9 @@
       "entityId": "QBW31VZRPE8",
       "field": "name",
       "locale": "hi",
-      "sourceText": "cd",
-      "translatedText": "CD",
-      "updatedAt": "2026-11-17T05:54:56.639Z"
+      "sourceText": "Product Design",
+      "translatedText": "उत्पाद डिजाइन उपकरण",
+      "updatedAt": "2026-12-07T03:39:59.747Z"
     },
     {
       "id": "CoUay0ysH3k",
@@ -1048,9 +1048,9 @@
       "entityId": "default-workflow",
       "field": "description",
       "locale": "gu",
-      "sourceText": "My default task workflow",
-      "translatedText": "મારું ડિફોલ્ટ ટાસ્ક વર્કફ્લો",
-      "updatedAt": "2026-11-17T05:55:01.113Z"
+      "sourceText": "My default task workflow.",
+      "translatedText": "મારું ડિફોલ્ટ ટાસ્ક વર્કફ્લો.",
+      "updatedAt": "2026-12-07T03:40:00.796Z"
     },
     {
       "id": "fB0Sd2-QuJY",
@@ -1741,6 +1741,196 @@
       "sourceText": "Todo",
       "translatedText": "કરવાનાં કાર્યો",
       "updatedAt": "2026-11-30T05:48:18.736Z"
+    },
+    {
+      "id": "YmNgtI388W8",
+      "entityType": "workflowStatus",
+      "entityId": "default-workflow_92050da5-b91e-4f87-a4fa-f110355edf9f",
+      "field": "title",
+      "locale": "hi",
+      "sourceText": "Todo",
+      "translatedText": "कार्य- सूची",
+      "updatedAt": "2026-12-07T03:39:59.165Z"
+    },
+    {
+      "id": "7v0pZICXMZ8",
+      "entityType": "workflowStatus",
+      "entityId": "9EJ-PLy4_is_718faaef-518f-459b-9a92-0743ef685167",
+      "field": "title",
+      "locale": "hi",
+      "sourceText": "Testing",
+      "translatedText": "परीक्षण",
+      "updatedAt": "2026-12-07T03:39:59.221Z"
+    },
+    {
+      "id": "7-s_0gFBtHw",
+      "entityType": "workflowStatus",
+      "entityId": "9EJ-PLy4_is_c4692ce6-3b60-4f8d-83e6-04990c81dade",
+      "field": "title",
+      "locale": "hi",
+      "sourceText": "In Review",
+      "translatedText": "रिव्यू में",
+      "updatedAt": "2026-12-07T03:39:59.536Z"
+    },
+    {
+      "id": "2gxUOXnnxRk",
+      "entityType": "workflowStatus",
+      "entityId": "done",
+      "field": "column",
+      "locale": "hi",
+      "sourceText": "Done",
+      "translatedText": "आज हम एक नया अध्याय शुरू करते हैं जिसका हिंदी में अर्थ होता है",
+      "updatedAt": "2026-12-07T03:40:29.268Z"
+    },
+    {
+      "id": "2DQRfJ6XnJo",
+      "entityType": "workflowStatus",
+      "entityId": "92050da5-b91e-4f87-a4fa-f110355edf9f",
+      "field": "column",
+      "locale": "hi",
+      "sourceText": "Todo",
+      "translatedText": "कार्य- सूची",
+      "updatedAt": "2026-12-07T03:40:29.269Z"
+    },
+    {
+      "id": "ATqRjPple7Y",
+      "entityType": "workflowStatus",
+      "entityId": "in_progress",
+      "field": "column",
+      "locale": "hi",
+      "sourceText": "In Progress",
+      "translatedText": "प्रगति पर",
+      "updatedAt": "2026-12-07T03:40:29.270Z"
+    },
+    {
+      "id": "rE4GndJ0ICw",
+      "entityType": "workflowStatus",
+      "entityId": "in_review",
+      "field": "column",
+      "locale": "hi",
+      "sourceText": "In Review",
+      "translatedText": "रिव्यू में",
+      "updatedAt": "2026-12-07T03:40:29.563Z"
+    },
+    {
+      "id": "w6fsT9kcP2A",
+      "entityType": "workflowStatus",
+      "entityId": "in_progress",
+      "field": "column",
+      "locale": "gu",
+      "sourceText": "In Progress",
+      "translatedText": "પ્રગતિમાં છે",
+      "updatedAt": "2026-12-07T03:40:33.343Z"
+    },
+    {
+      "id": "2-wN6TJpiTg",
+      "entityType": "workflowStatus",
+      "entityId": "done",
+      "field": "column",
+      "locale": "gu",
+      "sourceText": "Done",
+      "translatedText": "તમે કયા સમયે આવશો??",
+      "updatedAt": "2026-12-07T03:40:33.344Z"
+    },
+    {
+      "id": "8EldSi-ojQk",
+      "entityType": "workflowStatus",
+      "entityId": "92050da5-b91e-4f87-a4fa-f110355edf9f",
+      "field": "column",
+      "locale": "gu",
+      "sourceText": "Todo",
+      "translatedText": "કરવાનાં કાર્યો",
+      "updatedAt": "2026-12-07T03:40:33.345Z"
+    },
+    {
+      "id": "3EWjrbN_MQc",
+      "entityType": "workflowStatus",
+      "entityId": "in_review",
+      "field": "column",
+      "locale": "gu",
+      "sourceText": "In Review",
+      "translatedText": "સમીક્ષા હેઠળ",
+      "updatedAt": "2026-12-07T03:40:33.347Z"
+    },
+    {
+      "id": "7OFe3TEH_mg",
+      "entityType": "task",
+      "entityId": "gpjnhDfRksc",
+      "field": "title",
+      "locale": "gu",
+      "sourceText": "test ",
+      "translatedText": "ચકાસણી",
+      "updatedAt": "2026-12-07T03:40:35.003Z"
+    },
+    {
+      "id": "67tC3htWFbg",
+      "entityType": "task",
+      "entityId": "OUOOqlr4Ff4",
+      "field": "title",
+      "locale": "gu",
+      "sourceText": "Documentation",
+      "translatedText": "ડોક્યુમેન્ટ",
+      "updatedAt": "2026-12-07T03:40:35.003Z"
+    },
+    {
+      "id": "lYu5YV378Kg",
+      "entityType": "task",
+      "entityId": "OUOOqlr4Ff4",
+      "field": "title",
+      "locale": "gu",
+      "sourceText": "Documentation",
+      "translatedText": "ડોક્યુમેન્ટ",
+      "updatedAt": "2026-12-07T03:40:35.476Z"
+    },
+    {
+      "id": "UMpGshMNk1E",
+      "entityType": "task",
+      "entityId": "gpjnhDfRksc",
+      "field": "title",
+      "locale": "gu",
+      "sourceText": "test ",
+      "translatedText": "ચકાસણી",
+      "updatedAt": "2026-12-07T03:40:35.486Z"
+    },
+    {
+      "id": "WbZ1oFUgJsI",
+      "entityType": "task",
+      "entityId": "gpjnhDfRksc",
+      "field": "description",
+      "locale": "gu",
+      "sourceText": "test the functions",
+      "translatedText": "કાર્યોની ચકાસણી કરો",
+      "updatedAt": "2026-12-07T03:40:35.923Z"
+    },
+    {
+      "id": "WXCvOORI0UE",
+      "entityType": "task",
+      "entityId": "OUOOqlr4Ff4",
+      "field": "description",
+      "locale": "gu",
+      "sourceText": "Make a documentation",
+      "translatedText": "દસ્તાવેજીકરણ કરો",
+      "updatedAt": "2026-12-07T03:40:35.942Z"
+    },
+    {
+      "id": "OAUoYh0NmNo",
+      "entityType": "task",
+      "entityId": "OUOOqlr4Ff4",
+      "field": "description",
+      "locale": "gu",
+      "sourceText": "Make a documentation",
+      "translatedText": "દસ્તાવેજીકરણ કરો",
+      "updatedAt": "2026-12-07T03:40:36.605Z"
+    },
+    {
+      "id": "I7aZOt39H44",
+      "entityType": "task",
+      "entityId": "gpjnhDfRksc",
+      "field": "description",
+      "locale": "gu",
+      "sourceText": "test the functions",
+      "translatedText": "કાર્યોની ચકાસણી કરો",
+      "updatedAt": "2026-12-07T03:40:36.673Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

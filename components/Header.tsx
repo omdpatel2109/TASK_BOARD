@@ -8,7 +8,7 @@ import type { SafeUser } from "@/features/auth/type/userType";
 import useAuth from "@/features/auth/hooks/useAuth";
 import { useSettingHook } from "@/features/settings/hooks/useSettingHook";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import DueDateNotifications from "@/features/tasks/components/DueDateNotifications";
+import DueDateNotifications from "@/features/notification/components/DueDateNotifications";
 
 export default function Header() {
     const t = useTranslations("header");

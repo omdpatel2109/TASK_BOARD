@@ -67,9 +67,9 @@
     {
       "title": "login page",
       "description": "login page with credentials",
-      "status": "83066a9a-396a-4d12-854d-b7dfce667b8c",
+      "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "high",
-      "dueDate": "2026-12-10",
+      "dueDate": "2026-12-08",
       "workflowId": "3MPaAe0uRkA",
       "order": 1,
       "id": "zVHrdr2FHVU"
@@ -119,7 +119,7 @@
       "description": "add and edit form",
       "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "medium",
-      "dueDate": "2026-12-18",
+      "dueDate": "2026-12-10",
       "workflowId": "3MPaAe0uRkA",
       "order": 1,
       "id": "LNb1Wo7HQ14"
@@ -166,8 +166,8 @@
     },
     {
       "title": "workflow manage",
-      "description": "manage the workflow.\n",
-      "status": "92050da5-b91e-4f87-a4fa-f110355edf9f",
+      "description": "manage the workflow and complete the task\n",
+      "status": "in_review",
       "priority": "medium",
       "dueDate": "2026-12-10",
       "workflowId": "default-workflow",
@@ -388,7 +388,7 @@
         }
       ],
       "createdAt": "2026-11-15T00:00:00.000Z",
-      "updatedAt": "2026-12-07T07:29:18.646Z"
+      "updatedAt": "2026-12-08T06:48:45.646Z"
     },
     {
       "name": "Frontend developement",
@@ -1255,9 +1255,9 @@
       "entityId": "-5stf73oQWA",
       "field": "description",
       "locale": "gu",
-      "sourceText": "manage the workflow.\n",
-      "translatedText": "વર્કફ્લોનું સંચાલન કરો.",
-      "updatedAt": "2026-11-17T05:57:36.747Z"
+      "sourceText": "manage the workflow and complete the task\n",
+      "translatedText": "વર્કફ્લોનું સંચાલન કરો અને કાર્ય પૂર્ણ કરો",
+      "updatedAt": "2026-12-08T06:20:06.353Z"
     },
     {
       "id": "zqZJEqWvpFQ",
@@ -1938,6 +1938,16 @@
       "sourceText": "test the functions",
       "translatedText": "કાર્યોની ચકાસણી કરો",
       "updatedAt": "2026-12-07T03:40:36.673Z"
+    },
+    {
+      "id": "YIlZYn5fErI",
+      "entityType": "workflowStatus",
+      "entityId": "ab692184-d107-4571-8207-5ece96ef68d2",
+      "field": "column",
+      "locale": "gu",
+      "sourceText": "Testing",
+      "translatedText": "ચકાસણી કરી રહ્યા છે",
+      "updatedAt": "2026-12-08T06:20:05.688Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

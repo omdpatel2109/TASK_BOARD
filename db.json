@@ -59,7 +59,7 @@
       "description": "design must be look professional",
       "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "medium",
-      "dueDate": "2026-12-08",
+      "dueDate": "2026-12-11",
       "workflowId": "3MPaAe0uRkA",
       "order": 0,
       "id": "EDcSkce_9_8"
@@ -69,7 +69,7 @@
       "description": "login page with credentials",
       "status": "83066a9a-396a-4d12-854d-b7dfce667b8c",
       "priority": "high",
-      "dueDate": "2026-12-07",
+      "dueDate": "2026-12-10",
       "workflowId": "3MPaAe0uRkA",
       "order": 1,
       "id": "zVHrdr2FHVU"
@@ -89,7 +89,7 @@
       "description": "crud operation for comments",
       "status": "5430e466-7596-4552-be15-549ed8f60da2",
       "priority": "low",
-      "dueDate": "2026-12-08",
+      "dueDate": "2026-12-23",
       "workflowId": "3MPaAe0uRkA",
       "order": 0,
       "id": "m0m9se5YRko"
@@ -109,7 +109,7 @@
       "description": "before deadline",
       "status": "55bff4fc-249b-44aa-8cb7-6ed0a4c2c4a6",
       "priority": "high",
-      "dueDate": "2026-12-08",
+      "dueDate": "2026-12-10",
       "workflowId": "3MPaAe0uRkA",
       "order": 2,
       "id": "8AKlIetuLNY"
@@ -149,7 +149,7 @@
       "description": "all the details",
       "status": "in_review",
       "priority": "medium",
-      "dueDate": "2026-12-07",
+      "dueDate": "2026-12-09",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "awXE9h7kbaI"
@@ -179,7 +179,7 @@
       "description": "first make a draft then implement",
       "status": "in_progress",
       "priority": "medium",
-      "dueDate": "2026-12-07",
+      "dueDate": "2026-12-09",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "hUx-wIp4q24"
@@ -199,7 +199,7 @@
       "description": "test the functions",
       "status": "92050da5-b91e-4f87-a4fa-f110355edf9f",
       "priority": "low",
-      "dueDate": "2026-12-08",
+      "dueDate": "2026-12-10",
       "workflowId": "default-workflow",
       "order": 0,
       "id": "gpjnhDfRksc"
@@ -472,29 +472,36 @@
       "userId": 1,
       "statuses": [
         {
+          "id": "d07df3ab-8db2-46ea-9fcd-ceb427502315",
+          "title": "Todo",
+          "order": 0,
+          "isStart": true,
+          "isCompleted": false
+        },
+        {
           "id": "7931d78d-2dc3-4170-ab3c-14fe92df404d",
           "title": "In Progress",
-          "order": 0,
+          "order": 1,
+          "isStart": false,
+          "isCompleted": false
+        },
+        {
+          "id": "d4d50b2e-77cf-4782-b787-a9395d865470",
+          "title": "In Review",
+          "order": 2,
           "isStart": false,
           "isCompleted": false
         },
         {
           "id": "f08e3bbc-5686-4194-8b8c-883b098d8799",
           "title": "Completed",
-          "order": 1,
+          "order": 3,
           "isStart": false,
           "isCompleted": true
-        },
-        {
-          "id": "d07df3ab-8db2-46ea-9fcd-ceb427502315",
-          "title": "Todo",
-          "order": 2,
-          "isStart": true,
-          "isCompleted": false
         }
       ],
       "createdAt": "2026-11-15T10:54:59.193Z",
-      "updatedAt": "2026-11-18T04:25:02.447Z",
+      "updatedAt": "2026-12-08T04:46:43.247Z",
       "id": "ayHuS8aMj6k"
     },
     {

@@ -6,9 +6,9 @@ import {LayoutDashboard, CheckSquare, Workflow, PanelLeftClose, PanelLeftOpen} f
 import { useState } from "react";
 
 const SIDEBAR_ITEMS = [
-    { key: "dashboard", href: "/board", icon: LayoutDashboard },
-    { key: "workflows", href: "/workflows", icon: Workflow },
-    { key: "board", href: "/tasks", icon: CheckSquare },
+    { key: "dashboard", href: "/board", icon: LayoutDashboard, title: "Dashboard" },
+    { key: "workflows", href: "/workflows", icon: Workflow, title: "Workflows" },
+    { key: "board", href: "/tasks", icon: CheckSquare, title: "Board" },
 ] as const;
 
 export default function SideBar() {
@@ -43,7 +43,8 @@ export default function SideBar() {
                         <Link key={item.href} href={item.href}
                             title={!isExpanded ? t(item.key) : undefined}
                             className={`flex w-full items-center rounded-lg py-3 text-md font-medium ${isExpanded ? "gap-3 px-3" : "justify-center px-0"} 
-                            ${isActive ? "bg-blue-200 text-primary dark:bg-slate-800 dark:text-blue-400" : "text-primary-text hover:bg-blue-100 dark:text-third-dark-text dark:hover:bg-slate-900"}`}>
+                            ${isActive ? "bg-blue-200 text-primary dark:bg-slate-800 dark:text-blue-400" : "text-primary-text hover:bg-blue-100 dark:text-third-dark-text dark:hover:bg-slate-900"}
+                            title={t(item.key)}>`}>
                             <Icon className="h-5 w-5" />
                             {isExpanded && <span>{t(item.key)}</span>}
                         </Link>

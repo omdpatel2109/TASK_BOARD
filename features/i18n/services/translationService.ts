@@ -29,8 +29,8 @@ async function translateWithMyMemory(text: string, locale: DynamicLocale): Promi
     }
 
     const url = new URL("https://api.mymemory.translated.net/get");
-    url.searchParams.set("q", text); //store main english sentence
-    url.searchParams.set("langpair", `en|${locale}`); //the source and target languages
+    url.searchParams.set("q", text); //store main english sentence which going to translate
+    url.searchParams.set("langpair", `en|${locale}`); //specify the source and target languages 
 
     const response = await fetch(url.toString());
     if(!response.ok){
@@ -44,7 +44,7 @@ async function translateWithMyMemory(text: string, locale: DynamicLocale): Promi
     }
     return translatedText;
 }
-
+//manage dynamci translation
 export async function translateDynamicText({text, entityType, entityId, field, locale}: TranslateParams): Promise<string> {
 
     if (!text.trim()) return text;

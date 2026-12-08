@@ -23,8 +23,10 @@ async function handleRequest(request: NextRequest, context: RouteContext){
                 { status: 404 }
             );
         }
-        //It creates the actual URL path that will be sent to backend
+        //It creates the actual URL path that will be sent to backend with query params
         const endpoint = `/${path.join("/")}${request.nextUrl.search}`;
+
+        //for request body is require or not (GET only send the retrieve data)
         const body = request.method === "GET" ? undefined : await request.text();
 
         const response = await serverApi.request({

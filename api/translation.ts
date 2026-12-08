@@ -17,7 +17,7 @@ export async function getTranslation(query: TranslationQuery) : Promise<Translat
     return response.data[0] ?? null;
 }
 
-//Save the translated text in your backend
+//Save the translated text in your backend - new translation
 export async function createTranslation(translation: CreateTranslation): Promise<Translation> {
     const response = await api.post<Translation>("/translations", {
         ...translation,

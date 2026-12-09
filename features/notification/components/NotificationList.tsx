@@ -19,8 +19,7 @@ export default function NotificationList() {
     // Load tasks belonging to that workflow
     const { tasks } = useTasks(activeWorkflow?.id ?? "");
     // Find completed status IDs dynamically
-    const completedStatusIds = activeWorkflow?.statuses
-        .filter((status) => status.isCompleted)
+    const completedStatusIds = activeWorkflow?.statuses.filter((status) => status.isCompleted)
         .map((status) => status.id) ?? [];
 
     // Filter and sort notifications
@@ -49,15 +48,12 @@ export default function NotificationList() {
         if(selectedFilter === "overdue"){
             return dueDateInfo.label === "Overdue";
         }
-
         if(selectedFilter === "today"){
             return dueDateInfo.label === "Due today";
         }
-
         if(selectedFilter === "soon"){
             return dueDateInfo.label === "Due soon";
         }
-
         return true;
     });
 
@@ -139,14 +135,12 @@ export default function NotificationList() {
                                 <Bell className="mx-auto mb-3 h-9 w-9 text-slate-300 dark:text-primary-dark-text" />
 
                                 <p className="text-sm font-medium text-slate-700 dark:text-third-dark-text">
-                                    {notifications.length === 0
-                                        ? "You're all caught up!"
+                                    {notifications.length === 0 ? "You're all caught up!"
                                         : "No notifications found"}
                                 </p>
 
                                 <p className="mt-1 text-xs text-slate-500 dark:text-secondary-dark-text">
-                                    {notifications.length === 0
-                                        ? "No overdue or upcoming tasks."
+                                    {notifications.length === 0 ? "No overdue or upcoming tasks."
                                         : "There are no notifications for this filter."}
                                 </p>
                             </div>
